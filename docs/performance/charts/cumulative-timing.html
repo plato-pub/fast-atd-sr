@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATD cumulative timing</title>
+<meta name="claude:search" content="A column chart of ATD x4 super-resolution inference time on an Apple M4 Pro as optimizations O1 to O10 and the new kernels K1, K2, K3 and K4 are stacked one after another, from 14.84 s for the official code to 4.19 s. Hover a column for its time range and the gain from that step; a table lists every number. Looks like a single-series bar chart on a white page with a large headline figure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#191919,#efefef);--ink2:light-dark(#666666,#9c9c9c);
+  --grid:light-dark(#e6e6e6,#22332b);--bar:light-dark(#257de0,#338ced);--base:light-dark(#9a9a9a,#6f7d76);--accent:light-dark(#00a86b,#2fd08f);--tip:light-dark(#191919,#efefef);--tipink:light-dark(#ffffff,#191919)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 40px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.05;font-weight:800;margin:0 0 10px}
+p{max-width:70ch;margin:0 0 12px}
+.figs{display:flex;flex-wrap:wrap;gap:12px 40px;margin:18px 0 8px}
+.figs div{font-size:14px;color:var(--ink2)}
+.figs b{display:block;font-size:34px;line-height:1.1;color:var(--ink);font-weight:800}
+.figs .acc b{color:var(--accent)}
+#wrap{position:relative;margin-top:14px}
+svg{display:block;width:100%;height:clamp(300px,55vh,460px);overflow:visible}
+svg text{fill:var(--ink2);font-size:13px}
+svg .lab{fill:var(--ink);font-weight:600}
+.col rect.bar{fill:var(--bar)}.col.first rect.bar{fill:var(--base)}
+.col rect.hit{fill:transparent;cursor:default}
+.col:hover rect.bar,.col:focus rect.bar{opacity:.8}
+.col:focus{outline:none}.col:focus rect.hit{stroke:var(--ink);stroke-width:2}
+#tip{position:absolute;pointer-events:none;background:var(--tip);color:var(--tipink);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:6px;opacity:0;transition:opacity .1s;max-width:240px}
+#tip b{font-size:14px}
+.note{font-size:13px;color:var(--ink2);margin-top:14px}
+details{margin-top:18px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Ten optimizations and four new kernels make ATD 3.66× faster, with the same image</h1>
+<p>Inference time on the M4 Pro MacBook Pro for one 448 × 448 tile enlarged ×4, as each optimization is stacked on the ones
+before it. Quality stays at 65.1 dB against the baseline and 28.55–28.59 dB against the original photo (baseline 28.58 dB). O1 to O10 are
+standard PyTorch; K1, K2, K3 and K4 are new kernels.</p>
+<div class="figs">
+  <div><b>14.84 s</b>official code, fp32</div>
+  <div><b>4.05 s</b>O1 to O10 and K1 to K4 stacked</div>
+  <div class="acc"><b>3.66×</b>faster</div>
+</div>
+<div id="wrap"><svg id="chart" role="img" aria-label="Column chart of cumulative time per optimization step, from 14.84 s down to 4.68 s"></svg><div id="tip" role="status"></div></div>
+<p class="note">Each column is the fastest of the middle 3 of 5 timed runs (fastest and slowest dropped) for the stack up to that
+step; hover or tab to a column for the range and the step's gain. The step gain is the paired measurement (the stack with and
+without the step, runs alternating in one process), so it can differ a little from the ratio of neighbouring columns, which come
+from different pairs. O2 used 3 plain runs. O4, O6 and O8 made no measurable difference. K1 replaces O6, O8 and O9; K2 replaces O2, O3, O4 and O10; K3 replaces the dictionary-attention scoring and the argmax; K4 replaces the middle of O7's FFN.
+Source: <code>docs/performance/optimizations.md</code>.</p>
+<details><summary>Table of every number</summary>
+<div class="scroll"><table id="tbl"><thead><tr><th>Step</th><th>Optimization</th><th>Min</th><th>Max</th><th>Step gain</th><th>vs baseline</th></tr></thead><tbody></tbody></table></div>
+</details>
+</main>
+<script>
+{
+const D = [
+  {k:'Baseline', name:'Official code, fp32', min:14.837, max:14.844, gain:null},
+  {k:'+O1', name:'fp16 with an fp32 island', min:12.322, max:12.434, gain:1.20},
+  {k:'+O2', name:'Category gather with index_select', min:9.471, max:9.494, gain:1.31},
+  {k:'+O3', name:'Category scatter with index_copy_', min:8.309, max:8.321, gain:1.12},
+  {k:'+O4', name:'Drop the empty padding copy', min:8.309, max:8.340, gain:1.01},
+  {k:'+O5', name:'Contiguous tokens after each block', min:7.160, max:7.213, gain:1.15},
+  {k:'+O6', name:'Shift mask built once, on the GPU', min:7.113, max:7.121, gain:1.01},
+  {k:'+O7', name:'FFN without transposes', min:6.944, max:6.995, gain:1.02},
+  {k:'+O8', name:'Window bias and mask added in place', min:6.909, max:6.916, gain:1.00},
+  {k:'+O9', name:'Window attention through SDPA', min:5.750, max:5.757, gain:1.20},
+  {k:'+O10', name:'Category attention through SDPA', min:5.337, max:5.347, gain:1.08},
+  {k:'+K1', name:'Fused window attention (new Metal kernel)', min:4.675, max:4.676, gain:1.13},
+  {k:'+K2', name:'Fused category attention (new Metal kernel)', min:4.421, max:4.423, gain:1.06},
+  {k:'+K3', name:'Fused dictionary attention scores (new Metal kernel)', min:4.185, max:4.185, gain:1.06},
+  {k:'+K4', name:'Fused FFN middle (new Metal kernel)', min:4.051, max:4.052, gain:1.03},
+];
+const base = D[0].min, label = new Set(['Baseline', '+O1', '+O2', '+O5', '+O9', '+K1', '+K2', '+K3', '+K4']);
+const svg = document.getElementById('chart'), tip = document.getElementById('tip'), wrap = document.getElementById('wrap');
+const NS = 'http://www.w3.org/2000/svg';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tipHtml = d => `<b>${esc(d.k)}</b> ${esc(d.name)}<br>${d.min.toFixed(3)}–${d.max.toFixed(3)} s<br>` +
+  (d.gain ? `this step: ${d.gain.toFixed(2)}× faster<br>` : '') + `vs baseline: ${(base / d.min).toFixed(2)}× faster`;
+
+document.querySelector('#tbl tbody').innerHTML = D.map(d => `<tr><td>${esc(d.k)}</td><td>${esc(d.name)}</td><td>${d.min.toFixed(3)} s</td>` +
+  `<td>${d.max.toFixed(3)} s</td><td>${d.gain ? d.gain.toFixed(2) + '×' : ''}</td><td>${(base / d.min).toFixed(2)}×</td></tr>`).join('');
+
+function draw() {
+  const W = svg.clientWidth, H = svg.clientHeight, L = 40, R = 8, T = 24, B = 34;
+  const pw = W - L - R, ph = H - T - B, ymax = 16, band = pw / D.length, bw = Math.min(40, band * 0.62);
+  const y = v => T + ph - v / ymax * ph;
+  let s = '';
+  for (const g of [0, 5, 10, 15]) s += `<line x1="${L}" x2="${W - R}" y1="${y(g)}" y2="${y(g)}" stroke="var(--grid)"/>` +
+    `<text x="${L - 8}" y="${y(g) + 4}" text-anchor="end">${g} s</text>`;
+  D.forEach((d, i) => {
+    const cx = L + band * (i + .5), x = cx - bw / 2, top = y(d.min), h = y(0) - top, r = Math.min(4, h);
+    s += `<g class="col${i ? '' : ' first'}" tabindex="0" data-i="${i}" aria-label="${esc(d.k)}: ${d.min.toFixed(2)} s">` +
+      `<path class="bar" d="M${x},${y(0)} V${top + r} Q${x},${top} ${x + r},${top} H${x + bw - r} Q${x + bw},${top} ${x + bw},${top + r} V${y(0)} Z" fill="${i ? 'var(--bar)' : 'var(--base)'}"/>` +
+      `<rect class="hit" x="${cx - band / 2}" y="${T}" width="${band}" height="${ph}" rx="4"/>` +
+      (label.has(d.k) ? `<text class="lab" x="${cx}" y="${top - 7}" text-anchor="middle">${(d.min + 1e-9).toFixed(2)}</text>` : '') +
+      `<text x="${cx}" y="${H - B + 20}" text-anchor="middle">${band < 52 && d.k !== 'Baseline' ? esc(d.k.slice(1)) : esc(d.k === 'Baseline' && band < 70 ? 'Base' : d.k)}</text></g>`;
+  });
+  svg.innerHTML = s;
+}
+const ro = new ResizeObserver(draw); ro.observe(svg);
+
+function show(g) {
+  const d = D[+g.dataset.i], b = g.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+  tip.innerHTML = tipHtml(d); tip.style.opacity = 1;
+  const tw = tip.offsetWidth;
+  tip.style.left = Math.max(0, Math.min(w.width - tw, b.left - w.left + b.width / 2 - tw / 2)) + 'px';
+  tip.style.top = Math.max(0, b.top - w.top + 10) + 'px';
+}
+const hide = () => tip.style.opacity = 0;
+svg.addEventListener('pointerover', e => { const g = e.target.closest('.col'); g ? show(g) : hide(); });
+svg.addEventListener('pointerleave', hide);
+svg.addEventListener('focusin', e => { const g = e.target.closest('.col'); if (g) show(g); });
+svg.addEventListener('focusout', hide);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+fast-atd-sr is licensed under the BSD 3-Clause License (see LICENSE), except for the files below.
+
+Third-party code: Adaptive Token Dictionary (ATD)
+  https://github.com/LabShuHangGU/Adaptive-Token-Dictionary, commit d25fd84
+  Licensed under the Apache License, Version 2.0 (see LICENSES/Apache-2.0-ATD.txt).
+
+  src/official/atd_arch.py    the official ATD v1 model file; changed only in three imports and one removed decorator,
+                              as stated in the file.
+  src/fast/atd_arch.py        a modified copy of the same file: this project's optimisations are added as branches
+                              behind feature flags, with the official lines kept; the changes are stated at the top of
+                              the file.
+  docs/learning/code/atd.py   a compact, annotated rewrite of the same model, for the learning documents.
+
+These files remain under the Apache License 2.0. The model weights (4xNomosWebPhoto_atd) are not part of this repository
+and carry their own terms.

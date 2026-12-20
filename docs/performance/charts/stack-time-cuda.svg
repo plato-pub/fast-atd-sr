@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="492" viewBox="0 0 900 492" font-family="-apple-system, Helvetica, Arial, sans-serif" role="img" aria-label="Bar chart of whole-model time after each milestone, from 6.38 s to 1.61 s">
+<rect width="900" height="492" fill="#ffffff"/>
+<text x="70" y="30" font-size="20" font-weight="700" fill="#191919">ATD on the RTX 2080 Ti: 6.38 s to 1.61 s, 3.95× faster</text>
+<text x="70" y="52" font-size="13" fill="#666666">Whole-model time for one 448 × 448 tile enlarged ×4, after each step that made the stack at least 1.5% faster.</text>
+<line x1="70.0" x2="70.0" y1="72" y2="458" stroke="#e6e6e6"/>
+<text x="70.0" y="476" font-size="12" fill="#666666" text-anchor="middle">0 s</text>
+<line x1="172.9" x2="172.9" y1="72" y2="458" stroke="#e6e6e6"/>
+<text x="172.9" y="476" font-size="12" fill="#666666" text-anchor="middle">1 s</text>
+<line x1="275.7" x2="275.7" y1="72" y2="458" stroke="#e6e6e6"/>
+<text x="275.7" y="476" font-size="12" fill="#666666" text-anchor="middle">2 s</text>
+<line x1="378.6" x2="378.6" y1="72" y2="458" stroke="#e6e6e6"/>
+<text x="378.6" y="476" font-size="12" fill="#666666" text-anchor="middle">3 s</text>
+<line x1="481.4" x2="481.4" y1="72" y2="458" stroke="#e6e6e6"/>
+<text x="481.4" y="476" font-size="12" fill="#666666" text-anchor="middle">4 s</text>
+<line x1="584.3" x2="584.3" y1="72" y2="458" stroke="#e6e6e6"/>
+<text x="584.3" y="476" font-size="12" fill="#666666" text-anchor="middle">5 s</text>
+<line x1="687.1" x2="687.1" y1="72" y2="458" stroke="#e6e6e6"/>
+<text x="687.1" y="476" font-size="12" fill="#666666" text-anchor="middle">6 s</text>
+<line x1="790.0" x2="790.0" y1="72" y2="458" stroke="#e6e6e6"/>
+<text x="790.0" y="476" font-size="12" fill="#666666" text-anchor="middle">7 s</text>
+<text x="62" y="92.0" font-size="12" font-weight="600" fill="#191919" text-anchor="end">Baseline</text>
+<rect x="70" y="78" width="655.7" height="20" rx="3" fill="#666666"><title>Baseline: The official ATD v1 code, in fp32; 6.375 s</title></rect>
+<text x="731.7" y="92.0" font-size="12" fill="#191919">6.38 s</text>
+<text x="62" y="126.0" font-size="12" font-weight="600" fill="#191919" text-anchor="end">O1</text>
+<rect x="70" y="112" width="431.6" height="20" rx="3" fill="#257de0"><title>O1: Run in fp16, keeping one overflowing convolution and the final LayerNorm in fp32; 4.196 s</title></rect>
+<text x="507.6" y="126.0" font-size="12" fill="#191919">4.20 s  ·  1.52×</text>
+<text x="62" y="160.0" font-size="12" font-weight="600" fill="#191919" text-anchor="end">O5</text>
+<rect x="70" y="146" width="330.3" height="20" rx="3" fill="#257de0"><title>O5: Make the tokens contiguous once after each block; 3.211 s</title></rect>
+<text x="406.3" y="160.0" font-size="12" fill="#191919">3.21 s  ·  1.99×</text>
+<text x="62" y="194.0" font-size="12" font-weight="600" fill="#191919" text-anchor="end">O6</text>
+<rect x="70" y="180" width="317.9" height="20" rx="3" fill="#257de0"><title>O6: Build the shift mask once, on the GPU; 3.091 s</title></rect>
+<text x="393.9" y="194.0" font-size="12" fill="#191919">3.09 s  ·  2.06×</text>
+<text x="62" y="228.0" font-size="12" font-weight="600" fill="#191919" text-anchor="end">O7</text>
+<rect x="70" y="214" width="230.0" height="20" rx="3" fill="#257de0"><title>O7: Have fc1 write channels-first so the FFN needs no transposes; 2.236 s</title></rect>
+<text x="306.0" y="228.0" font-size="12" fill="#191919">2.24 s  ·  2.85×</text>
+<text x="62" y="262.0" font-size="12" font-weight="600" fill="#191919" text-anchor="end">O9</text>
+<rect x="70" y="248" width="218.4" height="20" rx="3" fill="#257de0"><title>O9: Window attention through PyTorch&#x27;s fused attention, heads padded to 64; 2.123 s</title></rect>
+<text x="294.4" y="262.0" font-size="12" fill="#191919">2.12 s  ·  3.00×</text>
+<text x="62" y="296.0" font-size="12" font-weight="600" fill="#191919" text-anchor="end">O10</text>
+<rect x="70" y="282" width="201.1" height="20" rx="3" fill="#257de0"><title>O10: Category attention through PyTorch&#x27;s fused attention, heads padded to 64; 1.955 s</title></rect>
+<text x="277.1" y="296.0" font-size="12" fill="#191919">1.96 s  ·  3.26×</text>
+<text x="62" y="330.0" font-size="12" font-weight="600" fill="#191919" text-anchor="end">O9-C</text>
+<rect x="70" y="316" width="196.7" height="20" rx="3" fill="#257de0"><title>O9-C: O9 with heads padded to 40 instead of 64; 1.912 s</title></rect>
+<text x="272.7" y="330.0" font-size="12" fill="#191919">1.91 s  ·  3.33×</text>
+<text x="62" y="364.0" font-size="12" font-weight="600" fill="#191919" text-anchor="end">O10-C</text>
+<rect x="70" y="350" width="191.9" height="20" rx="3" fill="#257de0"><title>O10-C: O10 with heads padded to 40 instead of 64; 1.866 s</title></rect>
+<text x="267.9" y="364.0" font-size="12" fill="#191919">1.87 s  ·  3.42×</text>
+<text x="62" y="398.0" font-size="12" font-weight="600" fill="#191919" text-anchor="end">K1-C</text>
+<rect x="70" y="384" width="176.2" height="20" rx="3" fill="#1a9e77"><title>K1-C: K1 as a CUDA kernel: all of window attention in one pass; 1.713 s</title></rect>
+<text x="252.2" y="398.0" font-size="12" fill="#191919">1.71 s  ·  3.72×</text>
+<text x="62" y="432.0" font-size="12" font-weight="600" fill="#191919" text-anchor="end">K4-C</text>
+<rect x="70" y="418" width="165.9" height="20" rx="3" fill="#1a9e77"><title>K4-C: K4 as a CUDA kernel: the FFN middle in one pass; 1.613 s</title></rect>
+<text x="241.9" y="432.0" font-size="12" fill="#191919">1.61 s  ·  3.95×</text>
+<rect x="497.5" y="350" width="12" height="12" rx="2" fill="#257de0"/><text x="515.5" y="360" font-size="12" fill="#191919">standard PyTorch (O)</text>
+<rect x="497.5" y="370" width="12" height="12" rx="2" fill="#1a9e77"/><text x="515.5" y="380" font-size="12" fill="#191919">new CUDA kernel (K)</text>
+</svg>

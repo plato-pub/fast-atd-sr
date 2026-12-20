@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1236" width="1000" height="1236" font-family="-apple-system, Helvetica, Arial, sans-serif" role="img" aria-label="Path of whole-model time through the optimizations, from 14.84 s to 4.05 s">
+<rect width="1000" height="1236" fill="#ffffff"/>
+<text x="64" y="30" font-size="20" font-weight="700" fill="#191919">ATD on the M4 Pro: the path to the best time</text>
+<text x="64" y="52" font-size="13" fill="#666666">Whole-model time of the stack; a step moves right only if it makes the stack at least 1.5% faster. Dashed: detours that did not. Green: helped; red: did not.</text>
+<line x1="64" x2="880" y1="750.0" y2="750.0" stroke="#e6e6e6"/>
+<text x="56" y="754.0" font-size="12" fill="#666666" text-anchor="end">0 s</text>
+<line x1="64" x2="880" y1="707.6" y2="707.6" stroke="#e6e6e6"/>
+<text x="56" y="711.6" font-size="12" fill="#666666" text-anchor="end">1 s</text>
+<line x1="64" x2="880" y1="665.1" y2="665.1" stroke="#e6e6e6"/>
+<text x="56" y="669.1" font-size="12" fill="#666666" text-anchor="end">2 s</text>
+<line x1="64" x2="880" y1="622.7" y2="622.7" stroke="#e6e6e6"/>
+<text x="56" y="626.7" font-size="12" fill="#666666" text-anchor="end">3 s</text>
+<line x1="64" x2="880" y1="580.3" y2="580.3" stroke="#e6e6e6"/>
+<text x="56" y="584.3" font-size="12" fill="#666666" text-anchor="end">4 s</text>
+<line x1="64" x2="880" y1="537.8" y2="537.8" stroke="#e6e6e6"/>
+<text x="56" y="541.8" font-size="12" fill="#666666" text-anchor="end">5 s</text>
+<line x1="64" x2="880" y1="495.4" y2="495.4" stroke="#e6e6e6"/>
+<text x="56" y="499.4" font-size="12" fill="#666666" text-anchor="end">6 s</text>
+<line x1="64" x2="880" y1="452.9" y2="452.9" stroke="#e6e6e6"/>
+<text x="56" y="456.9" font-size="12" fill="#666666" text-anchor="end">7 s</text>
+<line x1="64" x2="880" y1="410.5" y2="410.5" stroke="#e6e6e6"/>
+<text x="56" y="414.5" font-size="12" fill="#666666" text-anchor="end">8 s</text>
+<line x1="64" x2="880" y1="368.1" y2="368.1" stroke="#e6e6e6"/>
+<text x="56" y="372.1" font-size="12" fill="#666666" text-anchor="end">9 s</text>
+<line x1="64" x2="880" y1="325.6" y2="325.6" stroke="#e6e6e6"/>
+<text x="56" y="329.6" font-size="12" fill="#666666" text-anchor="end">10 s</text>
+<line x1="64" x2="880" y1="283.2" y2="283.2" stroke="#e6e6e6"/>
+<text x="56" y="287.2" font-size="12" fill="#666666" text-anchor="end">11 s</text>
+<line x1="64" x2="880" y1="240.8" y2="240.8" stroke="#e6e6e6"/>
+<text x="56" y="244.8" font-size="12" fill="#666666" text-anchor="end">12 s</text>
+<line x1="64" x2="880" y1="198.3" y2="198.3" stroke="#e6e6e6"/>
+<text x="56" y="202.3" font-size="12" fill="#666666" text-anchor="end">13 s</text>
+<line x1="64" x2="880" y1="155.9" y2="155.9" stroke="#e6e6e6"/>
+<text x="56" y="159.9" font-size="12" fill="#666666" text-anchor="end">14 s</text>
+<line x1="64" x2="880" y1="113.5" y2="113.5" stroke="#e6e6e6"/>
+<text x="56" y="117.5" font-size="12" fill="#666666" text-anchor="end">15 s</text>
+<line x1="64" x2="880" y1="71.0" y2="71.0" stroke="#e6e6e6"/>
+<text x="56" y="75.0" font-size="12" fill="#666666" text-anchor="end">16 s</text>
+<text x="64.0" y="772" font-size="12" fill="#666666" text-anchor="middle">Baseline</text>
+<text x="138.2" y="772" font-size="12" fill="#666666" text-anchor="middle">O1</text>
+<text x="212.4" y="772" font-size="12" fill="#666666" text-anchor="middle">O2</text>
+<text x="286.5" y="772" font-size="12" fill="#666666" text-anchor="middle">O3</text>
+<text x="360.7" y="772" font-size="12" fill="#666666" text-anchor="middle">O5</text>
+<text x="434.9" y="772" font-size="12" fill="#666666" text-anchor="middle">O7</text>
+<text x="509.1" y="772" font-size="12" fill="#666666" text-anchor="middle">O9</text>
+<text x="583.3" y="772" font-size="12" fill="#666666" text-anchor="middle">O10</text>
+<text x="657.5" y="772" font-size="12" fill="#666666" text-anchor="middle">K1</text>
+<text x="731.6" y="772" font-size="12" fill="#666666" text-anchor="middle">K2</text>
+<text x="805.8" y="772" font-size="12" fill="#666666" text-anchor="middle">K3</text>
+<text x="880.0" y="772" font-size="12" fill="#666666" text-anchor="middle">K4</text>
+<text x="472.0" y="802" font-size="12" fill="#666666" text-anchor="middle">milestones, left to right</text>
+<line x1="64.0" y1="120.4" x2="138.2" y2="227.1" stroke="#257de0" stroke-width="2.5"/>
+<line x1="138.2" y1="227.1" x2="212.4" y2="348.1" stroke="#257de0" stroke-width="2.5"/>
+<line x1="212.4" y1="348.1" x2="286.5" y2="397.4" stroke="#257de0" stroke-width="2.5"/>
+<line x1="286.5" y1="397.4" x2="382.7" y2="397.4" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="286.5" y1="397.4" x2="360.7" y2="446.2" stroke="#257de0" stroke-width="2.5"/>
+<line x1="360.7" y1="446.2" x2="456.9" y2="448.1" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="360.7" y1="446.2" x2="434.9" y2="455.3" stroke="#257de0" stroke-width="2.5"/>
+<line x1="434.9" y1="455.3" x2="531.1" y2="456.8" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="434.9" y1="455.3" x2="509.1" y2="506.0" stroke="#257de0" stroke-width="2.5"/>
+<line x1="509.1" y1="506.0" x2="583.3" y2="523.5" stroke="#257de0" stroke-width="2.5"/>
+<line x1="583.3" y1="523.5" x2="657.5" y2="551.6" stroke="#257de0" stroke-width="2.5"/>
+<line x1="657.5" y1="551.6" x2="753.6" y2="489.9" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="657.5" y1="551.6" x2="753.6" y2="542.1" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="657.5" y1="551.6" x2="753.6" y2="551.4" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="657.5" y1="551.6" x2="753.6" y2="551.8" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="657.5" y1="551.6" x2="731.6" y2="562.4" stroke="#257de0" stroke-width="2.5"/>
+<line x1="731.6" y1="562.4" x2="805.8" y2="572.4" stroke="#257de0" stroke-width="2.5"/>
+<line x1="805.8" y1="572.4" x2="880.0" y2="578.1" stroke="#257de0" stroke-width="2.5"/>
+<g><title>Baseline: Official code, fp32
+14.837 s, 1.00x the baseline</title><circle cx="64.0" cy="120.4" r="5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>O1: Half precision (fp16), with an fp32 island
+12.322 s, 1.20x the baseline
+milestone</title><circle cx="138.2" cy="227.1" r="5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>O2: Category gather with `index_select`
+9.471 s, 1.57x the baseline
+milestone</title><circle cx="212.4" cy="348.1" r="5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>O3: Category scatter with `index_copy_`
+8.309 s, 1.79x the baseline
+milestone</title><circle cx="286.5" cy="397.4" r="5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>O4: Drop the empty padding copy
+8.309 s, 1.79x the baseline
+detour: not 1.5% faster than O3</title><circle cx="382.7" cy="397.4" r="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/></g>
+<g><title>O5: Contiguous tokens after each block
+7.160 s, 2.07x the baseline
+milestone</title><circle cx="360.7" cy="446.2" r="5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>O6: Shift mask built once, on the GPU
+7.113 s, 2.09x the baseline
+detour: not 1.5% faster than O5</title><circle cx="456.9" cy="448.1" r="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/></g>
+<g><title>O7: FFN without transposes
+6.944 s, 2.14x the baseline
+milestone</title><circle cx="434.9" cy="455.3" r="5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>O8: Window bias and mask added in place
+6.909 s, 2.15x the baseline
+detour: not 1.5% faster than O7</title><circle cx="531.1" cy="456.8" r="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/></g>
+<g><title>O9: Window attention through `scaled_dot_product_attention`
+5.750 s, 2.58x the baseline
+milestone</title><circle cx="509.1" cy="506.0" r="5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>O10: Category attention through `scaled_dot_product_attention`
+5.337 s, 2.78x the baseline
+milestone</title><circle cx="583.3" cy="523.5" r="5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>K1: Fused window attention
+4.675 s, 3.17x the baseline
+milestone</title><circle cx="657.5" cy="551.6" r="5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>K1.M1: Fused window attention with matrix instructions, versions M1 to M7
+6.129 s, 2.42x the baseline
+detour: not 1.5% faster than K1</title><circle cx="753.6" cy="489.9" r="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/></g>
+<g><title>K1.M5: Fused window attention with matrix instructions, versions M1 to M7
+4.898 s, 3.03x the baseline
+detour: not 1.5% faster than K1</title><circle cx="753.6" cy="542.1" r="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/></g>
+<g><title>K1.M7: Fused window attention with matrix instructions, versions M1 to M7
+4.679 s, 3.17x the baseline
+detour: not 1.5% faster than K1</title><circle cx="753.6" cy="551.4" r="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/></g>
+<g><title>K1.R5: Fused window attention with fewer registers, versions R1 to R5
+4.671 s, 3.18x the baseline
+detour: not 1.5% faster than K1</title><circle cx="753.6" cy="551.8" r="4" fill="#ffffff" stroke="#8a8a8a" stroke-width="2"/></g>
+<g><title>K2: Fused category attention
+4.421 s, 3.36x the baseline
+milestone</title><circle cx="731.6" cy="562.4" r="5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>K3: Fused dictionary attention scores
+4.185 s, 3.55x the baseline
+milestone</title><circle cx="805.8" cy="572.4" r="5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>K4: Fused FFN middle
+4.051 s, 3.66x the baseline
+milestone</title><circle cx="880.0" cy="578.1" r="5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<text x="391.7" y="392.4" font-size="12" fill="#666666">O4 8.31 s</text>
+<text x="465.9" y="443.1" font-size="12" fill="#666666">O6 7.11 s</text>
+<text x="540.1" y="451.8" font-size="12" fill="#666666">O8 6.91 s</text>
+<text x="762.6" y="546.8" font-size="12" fill="#666666">K1.R5 4.67 s</text>
+<text x="762.6" y="531.8" font-size="12" fill="#666666">K1.M7 4.68 s</text>
+<text x="762.6" y="516.8" font-size="12" fill="#666666">K1.M5 4.90 s</text>
+<text x="762.6" y="484.9" font-size="12" fill="#666666">K1.M1 6.13 s</text>
+<text x="73.0" y="112.4" font-size="12" font-weight="600" fill="#191919">Baseline 14.84 s</text>
+<text x="131.2" y="245.1" font-size="12" font-weight="600" fill="#191919" text-anchor="end">O1 12.32 s</text>
+<text x="205.4" y="366.1" font-size="12" font-weight="600" fill="#191919" text-anchor="end">O2 9.47 s</text>
+<text x="279.5" y="415.4" font-size="12" font-weight="600" fill="#191919" text-anchor="end">O3 8.31 s</text>
+<text x="353.7" y="464.2" font-size="12" font-weight="600" fill="#191919" text-anchor="end">O5 7.16 s</text>
+<text x="427.9" y="473.3" font-size="12" font-weight="600" fill="#191919" text-anchor="end">O7 6.94 s</text>
+<text x="502.1" y="524.0" font-size="12" font-weight="600" fill="#191919" text-anchor="end">O9 5.75 s</text>
+<text x="576.3" y="541.5" font-size="12" font-weight="600" fill="#191919" text-anchor="end">O10 5.34 s</text>
+<text x="650.5" y="569.6" font-size="12" font-weight="600" fill="#191919" text-anchor="end">K1 4.68 s</text>
+<text x="724.6" y="580.4" font-size="12" font-weight="600" fill="#191919" text-anchor="end">K2 4.42 s</text>
+<text x="798.8" y="590.4" font-size="12" font-weight="600" fill="#191919" text-anchor="end">K3 4.19 s</text>
+<text x="873.0" y="596.1" font-size="12" font-weight="600" fill="#191919" text-anchor="end">K4 4.05 s</text>
+<line x1="64" x2="976" y1="824" y2="824" stroke="#e6e6e6"/>
+<text x="64.0" y="844" font-size="12" fill="#666666"><title>Official code, fp32</title>• Baseline: The official ATD v1 code, in fp32 - the reference every step is timed and checked against.</text>
+<text x="64.0" y="864" font-size="12" fill="#1a7f37"><title>Half precision (fp16), with an fp32 island</title>✓ O1: Run in fp16, keeping one overflowing convolution and the final LayerNorm in fp32 - halves the memory every step moves.</text>
+<text x="64.0" y="884" font-size="12" fill="#1a7f37"><title>Category gather with `index_select`</title>✓ O2: Gather pixels into category order with index_select - the official expanded torch.gather is slow on the GPU.</text>
+<text x="64.0" y="904" font-size="12" fill="#1a7f37"><title>Category scatter with `index_copy_`</title>✓ O3: Put results back in place with index_copy_ - avoids building the inverse order and a second gather.</text>
+<text x="64.0" y="924" font-size="12" fill="#cf222e"><title>Drop the empty padding copy</title>✗ O4: Skip the padding copy when there is nothing to pad - the copy is wasted work at these sizes.</text>
+<text x="64.0" y="944" font-size="12" fill="#1a7f37"><title>Contiguous tokens after each block</title>✓ O5: Make the tokens contiguous once after each block - later layers then read memory in order.</text>
+<text x="64.0" y="964" font-size="12" fill="#cf222e"><title>Shift mask built once, on the GPU</title>✗ O6: Build the shift mask once, on the GPU - the official code rebuilds it on the CPU every call.</text>
+<text x="64.0" y="984" font-size="12" fill="#1a7f37"><title>FFN without transposes</title>✓ O7: Have fc1 write channels-first so the FFN needs no transposes - each transpose copied a tensor twice the model width.</text>
+<text x="64.0" y="1004" font-size="12" fill="#cf222e"><title>Window bias and mask added in place</title>✗ O8: Add the position bias and mask to the scores in place - saves allocating a new score tensor.</text>
+<text x="64.0" y="1024" font-size="12" fill="#1a7f37"><title>Window attention through `scaled_dot_product_attention`</title>✓ O9: Window attention through PyTorch&#x27;s fused attention, heads padded to 64 - one kernel instead of separate matmuls and softmax.</text>
+<text x="64.0" y="1044" font-size="12" fill="#1a7f37"><title>Category attention through `scaled_dot_product_attention`</title>✓ O10: Category attention through PyTorch&#x27;s fused attention, heads padded to 64 - the same fusion for the other attention.</text>
+<text x="64.0" y="1064" font-size="12" fill="#1a7f37"><title>Fused window attention</title>✓ K1: Our Metal kernel for all of window attention, shift and mask done by addressing - no padding, no rolled copies, one pass.</text>
+<text x="64.0" y="1084" font-size="12" fill="#cf222e"><title>Fused window attention with matrix instructions, versions M1 to M7</title>✗ K1.M1: K1&#x27;s matrix multiplies on 8 x 8 SIMD-group matrix instructions - fewer threadgroup-memory reads per multiply-add.</text>
+<text x="64.0" y="1104" font-size="12" fill="#cf222e"><title>Fused window attention with matrix instructions, versions M1 to M7</title>✗ K1.M5: K1.M with fewer queries per SIMD group and the softmax in registers - M1 ran out of registers.</text>
+<text x="64.0" y="1124" font-size="12" fill="#cf222e"><title>Fused window attention with matrix instructions, versions M1 to M7</title>✗ K1.M7: K1.M5 with its matrix inputs in fp16 - halves the data staged and moved.</text>
+<text x="64.0" y="1144" font-size="12" fill="#cf222e"><title>Fused window attention with fewer registers, versions R1 to R5</title>✗ K1.R5: K1 told its threadgroup size, with the query held in fp16 - frees registers for the compiler.</text>
+<text x="64.0" y="1164" font-size="12" fill="#1a7f37"><title>Fused category attention</title>✓ K2: Our Metal kernel for category attention, reading and writing pixels through the sort order - no gather, padding copy, padded heads or scatter.</text>
+<text x="64.0" y="1184" font-size="12" fill="#1a7f37"><title>Fused dictionary attention scores</title>✓ K3: Our Metal kernel for the dictionary-attention scores: normalise, score, scale, softmax and argmax in one pass - one pass over the weights instead of five.</text>
+<text x="64.0" y="1204" font-size="12" fill="#1a7f37"><title>Fused FFN middle</title>✓ K4: Our Metal kernel for the FFN middle: GELU, 5 × 5 depthwise convolution, bias, GELU and residual add in one pass - one pass over the 420-channel hidden image instead of four.</text>
+<line x1="610" x2="634" y1="62" y2="62" stroke="#257de0" stroke-width="2.5"/><text x="640" y="66" font-size="12" fill="#191919">path (milestone)</text>
+<line x1="760" x2="784" y1="62" y2="62" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="5 4"/><text x="790" y="66" font-size="12" fill="#191919">detour</text>
+</svg>

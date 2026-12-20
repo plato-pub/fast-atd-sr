@@ -1,0 +1,22 @@
+[project]
+name = "fast-atd-sr"
+version = "0.1.0"
+description = "Faster ATD v1 super-resolution inference: the official code, optimisation flags, and Metal and CUDA kernels"
+license = "BSD-3-Clause"
+requires-python = ">=3.10,<3.15"
+dependencies = [
+    "torch>=2.4",
+    "safetensors>=0.4",
+    "numpy>=1.26",
+    "pillow>=10",
+]
+
+[project.optional-dependencies]
+cuda = ["ninja>=1.11"]   # builds the CUDA kernels (src/fast/kernels_cuda.py) on first use; needs nvcc too
+
+[tool.poetry]
+package-mode = false
+
+[build-system]
+requires = ["poetry-core>=2.0"]
+build-backend = "poetry.core.masonry.api"
