@@ -9,9 +9,17 @@ The goals for this project:
 * Accelerate inference while preserving the original model's output quality, without retraining or modifying the model architecture.
 * Have fun exploring what makes the GPU tick, including writing custom kernels fusing operations around the standard attention mechanism.
 
+
+# Major learning from this project
+
+The abstraction layers between models and silicon were built to ration scarce expert effort. With AI, that effort is no longer scarce, and the layers start to show their cost. Generic interfaces force waste on any model that does not fit them, and portable layers lag or skip the hardware you actually have. Here, wherever a layer stood between an idea and the silicon, going around it took a session. And it paid: in this small project, fused kernels tailored to one model added another 1.16–1.32× on top of the best the standard stack could do, for days of work. Tailoring kernels to the application, rather than reusing standard ones, is now a high-return investment.
+
+The standard stack's best answer was a stepping stone, not a ceiling: its fused attention gave a solid gain on both GPUs, and our own kernels then beat it.
+
+
 # Hardware
 
-The project targets consumer-grade hardware lying around at the home of an engineer, e.g., Apple Silicon-based laptops and, for some, an Nvidia GPU card on a Linux server.
+The project targets consumer-grade hardware lying around at the home of an engineer, e.g., Apple Silicon-based laptops and, for some, an NVIDIA GPU card on a Linux server.
 Metal on Apple Silicon comes first, then CUDA.
 
 The Metal numbers below are from an [M4 Pro MacBook Pro](docs/hardware/apple-m4-pro-macbook-pro-spec.md) (20-core GPU, 48 GB, on its 96 W charger), the CUDA numbers from an [RTX 2080 Ti on a Linux server](docs/hardware/gpu-server-spec.md) (Turing, 11 GB).
